@@ -1,0 +1,224 @@
+% =============================================================
+%  CV · Armand Kassaï Koupaï
+%  Compile:  latexmk -pdf cv.tex      (or upload to Overleaf)
+%
+%  Layout: every block uses the same two-column grid.
+%  Left column (\leftw): dates, venues, labels.  Right column: content.
+% =============================================================
+\documentclass[10pt]{article}
+
+% ---------- Page & fonts ----------
+\usepackage[a4paper, top=1.7cm, bottom=1.6cm, left=1.9cm, right=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[scale=0.92]{sourcesanspro}
+\usepackage[final]{microtype}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{1F3A68}
+\definecolor{muted}{HTML}{62666D}
+\definecolor{rule}{HTML}{CDD2DA}
+
+\hypersetup{pdftitle={Armand Kassaï Koupaï, CV}, pdfauthor={Armand Kassaï Koupaï}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\color{ink}
+
+% ---------- Grid ----------
+\newlength{\leftw}\setlength{\leftw}{3.0cm}
+\newlength{\rightw}
+
+% \row{left}{right}: one aligned block. Right side may contain lists.
+\newcommand{\row}[2]{%
+  \setlength{\rightw}{\dimexpr\linewidth-\leftw\relax}%
+  \noindent
+  \begin{minipage}[t]{\leftw}\leavevmode\raggedright\strut{\sffamily\small\color{muted}#1}\end{minipage}%
+  \begin{minipage}[t]{\rightw}\leavevmode\strut #2\end{minipage}\par}
+\newcommand{\gap}{\vspace{7pt}}
+
+% ---------- Sections ----------
+\titleformat{\section}
+  {\sffamily\bfseries\small\color{accent}}
+  {}{0pt}
+  {\MakeUppercase}
+  [\vspace{-6pt}{\color{rule}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{12pt}{7pt}
+
+% ---------- Text helpers ----------
+\newcommand{\role}[1]{{\bfseries #1}}
+\newcommand{\org}[1]{\\{\color{muted}#1}}
+\newcommand{\me}{\textbf{A.~Kassaï Koupaï}}
+\newcommand{\plink}[2]{\href{#1}{\color{accent}#2}}
+\newcommand{\sep}{\hspace{0.45em}{\color{rule}|}\hspace{0.45em}}
+\newcommand{\badge}[1]{\\[-1pt]{\sffamily\scriptsize\bfseries\color{muted}\MakeUppercase{#1}}}
+
+\setlist[itemize]{leftmargin=1em, itemsep=1.5pt, topsep=3pt, parsep=0pt,
+  label={\color{accent}\raisebox{0.15ex}{\scriptsize$\bullet$}}}
+
+% \pub{venue + badge}{title}{authors}{links}
+\newcommand{\pub}[4]{%
+  \row{{\bfseries\color{accent}#1}}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000{\bfseries #2}\\#3\\{\sffamily\small #4}}\vspace{8pt}}
+
+\begin{document}
+
+% =============================================================
+%  Header: name on the left, contact details on the right
+% =============================================================
+\noindent
+\begin{minipage}[b]{0.62\linewidth}
+  {\sffamily\bfseries\fontsize{25}{29}\selectfont Armand Kassaï Koupaï}\\[5pt]
+  {\sffamily\large\color{accent} Founding Research Scientist, Zenithon}
+\end{minipage}%
+\begin{minipage}[b]{0.38\linewidth}
+  \raggedleft\sffamily\small\color{muted}
+  Paris, France~\faMapMarker*\\[1pt]
+  \href{mailto:armandkassaikoupai@gmail.com}{armandkassaikoupai@gmail.com}~\faEnvelope[regular]\\[1pt]
+  \href{https://itsakk.github.io}{itsakk.github.io}~\faGlobe\\[1pt]
+  \href{https://scholar.google.com/citations?user=1A89Z_sAAAAJ}{Google Scholar}~\faGraduationCap\\[1pt]
+  \href{https://github.com/itsakk}{github.com/itsakk}~\faGithub\\[1pt]
+  \href{https://www.linkedin.com/in/armand-kassa\%C3\%AF-koupa\%C3\%AF}{LinkedIn}~\faLinkedin
+\end{minipage}
+
+\vspace{6pt}
+{\color{rule}\rule{\linewidth}{0.6pt}}
+\vspace{-2pt}
+
+I am a founding research scientist at Zenithon, where I work on large-scale pretraining and
+distributed training of world models for extreme physics. My research brings together generative
+modeling, operator learning and uncertainty quantification: I want models that scale, run fast and
+know when they are wrong. I did my PhD at Sorbonne Université with Patrick Gallinari, where I built
+neural operators for meshes with millions of points and co-created a 14\,TB turbulence benchmark,
+with papers at NeurIPS and ICML.
+
+% =============================================================
+\section{Experience}
+% =============================================================
+\row{Jun 2026 -- now}{%
+  \role{Member of Technical Staff -- Founding Research Scientist}
+  \org{Zenithon}
+  \begin{itemize}
+    \item Part of the founding research team, building world models for extreme physics such as fusion
+          plasmas and aerospace flows.
+    \item Work on large-scale pretraining of generative models on simulation data.
+    \item Run distributed training of large models across GPU clusters.
+    \item Co-authored ModeCast, which predicts MHD instabilities in tokamaks in a single forward pass
+          (NeurIPS 2026 workshop).
+  \end{itemize}}
+
+\gap
+\row{Nov 2022 -- Jun 2026}{%
+  \role{PhD Student}
+  \org{Sorbonne Université, ISIR (MLIA team), Paris}
+  \begin{itemize}
+    \item Co-led ECHO (NeurIPS 2026), a generative transformer operator that compresses space and time
+          by about 100× and produces long rollouts on meshes of up to 20 million points.
+    \item Co-led TurtLES (NeurIPS 2026, Datasets \& Benchmarks), a 14\,TB dataset of 400 high-fidelity
+          3D turbulence simulations, and used it to stress-test current neural surrogates.
+    \item Co-led ENMA (NeurIPS 2025 Spotlight), an autoregressive generative operator that predicts
+          continuous tokens with a flow-matching head and works on irregular grids.
+    \item Led GEPS (NeurIPS 2024), a method that adapts neural PDE solvers to unseen physical parameters
+          from a handful of examples.
+    \item Also contributed to TORNADO (NeurIPS 2026) on calibrated probabilistic forecasting, Zebra
+          (ICML 2025) on in-context learning for PDEs, and CORAL (NeurIPS 2023) on operators for
+          arbitrary geometries.
+    \item Taught machine learning and data science at Sorbonne Université and École Lerebours.
+  \end{itemize}}
+
+\gap
+\row{Nov 2021 -- Nov 2022}{%
+  \role{AI Scientist \& Researcher, Radar Fusion}
+  \org{University of Bristol, OPERA project with UCL and the University of Oxford}
+  \begin{itemize}
+    \item Built a self-supervised transformer that fuses several sensing modalities for passive activity
+          recognition (first-author paper, IET Wireless Sensor Systems 2022).
+    \item Worked on privacy-preserving federated learning for multimodal activity recognition
+          (MLSys 2023 workshop).
+  \end{itemize}}
+
+% =============================================================
+\section{Education}
+% =============================================================
+\row{2022 -- 2026}{%
+  \role{PhD in Computer Science}
+  \org{Sorbonne Université, ISIR, Paris}\\[3pt]
+  Thesis: \emph{Physics-based deep learning for parametric PDEs: in- and out-of-distribution generalization}\\
+  Advisor: Patrick Gallinari}
+
+\gap
+\row{2020 -- 2021}{%
+  \role{MSc in Data Science, with Distinction}
+  \org{University of Bristol, UK}}
+
+\gap
+\row{2018 -- 2021}{%
+  \role{Diplôme d'Ingénieur (MSc), Signal Processing and Computer Science}
+  \org{ENSEA, Cergy, France}}
+
+% =============================================================
+\newpage
+\section{Publications}
+% =============================================================
+\row{}{{\small\color{muted}Main-conference papers, most recent first. * equal contribution.
+  Full list on \href{https://scholar.google.com/citations?user=1A89Z_sAAAAJ}{\color{accent}Google Scholar}.}}
+\vspace{10pt}
+
+\pub{NeurIPS 2026}
+  {ECHO: Efficient Generative Transformer Operators for Million-Point PDEs}
+  {\me*, L.~Le~Boudec*, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2512.04974}{Paper}\sep\plink{https://echo-pde.github.io/}{Project}\sep\plink{https://echo-pde.github.io/code.html}{Code}}
+
+\pub{NeurIPS 2026\badge{D\&B track}}
+  {TurtLES: A Large-Scale Benchmark for Turbulent 3D Neural PDE Surrogates}
+  {J.~Platenburg*, \me*, P.~Cinnella, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2611.09567}{Paper}\sep\plink{https://huggingface.co/datasets/turtlesprojectml/turtles}{Dataset}\sep\plink{https://github.com/itsakk/TurtLES}{Code}}
+
+\pub{NeurIPS 2026}
+  {TORNADO: Adaptive Latent Stochastic Transport for Calibrated Probabilistic PDE Forecasting}
+  {J.~Mifsut~Benet, \me, R.~D.~Regueiro-Espino, N.~Baskiotis, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2611.10251}{Paper}\sep\plink{https://tornado-sde.github.io/}{Project}\sep\plink{https://github.com/jorge-mifsut/tornado}{Code}}
+
+\pub{NeurIPS 2025\badge{Spotlight}}
+  {ENMA: Tokenwise Autoregression for Generative Neural PDE Operators}
+  {\me*, L.~Le~Boudec*, L.~Serrano, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2506.06158}{Paper}\sep\plink{https://enma-pde.github.io/}{Project}\sep\plink{https://github.com/itsakk/enma}{Code}}
+
+\pub{ICML 2025}
+  {Zebra: In-Context Generative Pretraining for Solving Parametric PDEs}
+  {L.~Serrano, \me, T.~X.~Wang, P.~Erbacher, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2410.03437}{Paper}\sep\plink{https://github.com/LouisSerrano/zebra}{Code}}
+
+\pub{NeurIPS 2024}
+  {GEPS: Boosting Generalization in Parametric PDE Neural Solvers through Adaptive Conditioning}
+  {\me, J.~Mifsut~Benet, Y.~Yin, J.-N.~Vittaut, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2410.23889}{Paper}\sep\plink{https://geps-project.github.io/}{Project}\sep\plink{https://github.com/itsakk/geps}{Code}}
+
+\pub{NeurIPS 2023}
+  {Operator Learning with Neural Fields: Tackling PDEs on General Geometries}
+  {L.~Serrano, L.~Le~Boudec*, \me*, T.~X.~Wang, Y.~Yin, J.-N.~Vittaut, P.~Gallinari}
+  {\plink{https://arxiv.org/abs/2306.07266}{Paper}\sep\plink{https://github.com/LouisSerrano/coral}{Code}}
+
+% =============================================================
+\section{Skills}
+% =============================================================
+\row{Research}{Generative models (diffusion, flow matching, autoregressive transformers), neural operators,
+  world models, uncertainty quantification, large-scale pretraining}
+\vspace{4pt}
+\row{Tools}{PyTorch, JAX, distributed training, NumPy, scikit-learn, pandas, Weights \& Biases}
+\vspace{4pt}
+\row{Programming}{Python, C, Java, Shell, Linux, Git, LaTeX}
+\vspace{4pt}
+\row{Languages}{French, English, Persian}
+
+% =============================================================
+\section{Service}
+% =============================================================
+\row{Reviewer}{NeurIPS (2024, 2025), ICML (2024, 2025), ICLR (2025, 2026), AISTATS (2025)}
+
+\end{document}
