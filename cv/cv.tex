@@ -11,8 +11,7 @@
 \usepackage[a4paper, top=1.7cm, bottom=1.6cm, left=1.9cm, right=1.9cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{XCharter}
-\usepackage[scale=0.92]{sourcesanspro}
+\usepackage{lmodern}
 \usepackage[final]{microtype}
 \usepackage{fontawesome5}
 \usepackage{xcolor}
@@ -32,20 +31,20 @@
 \color{ink}
 
 % ---------- Grid ----------
-\newlength{\leftw}\setlength{\leftw}{3.0cm}
+\newlength{\leftw}\setlength{\leftw}{3.35cm}
 \newlength{\rightw}
 
 % \row{left}{right}: one aligned block. Right side may contain lists.
 \newcommand{\row}[2]{%
   \setlength{\rightw}{\dimexpr\linewidth-\leftw\relax}%
   \noindent
-  \begin{minipage}[t]{\leftw}\leavevmode\raggedright\strut{\sffamily\small\color{muted}#1}\end{minipage}%
+  \begin{minipage}[t]{\leftw}\leavevmode\raggedright\strut{\rmfamily\small\color{muted}#1}\end{minipage}%
   \begin{minipage}[t]{\rightw}\leavevmode\strut #2\end{minipage}\par}
 \newcommand{\gap}{\vspace{7pt}}
 
 % ---------- Sections ----------
 \titleformat{\section}
-  {\sffamily\bfseries\small\color{accent}}
+  {\rmfamily\bfseries\small\color{accent}}
   {}{0pt}
   {\MakeUppercase}
   [\vspace{-6pt}{\color{rule}\rule{\linewidth}{0.6pt}}]
@@ -57,14 +56,14 @@
 \newcommand{\me}{\textbf{A.~Kassaï Koupaï}}
 \newcommand{\plink}[2]{\href{#1}{\color{accent}#2}}
 \newcommand{\sep}{\hspace{0.45em}{\color{rule}|}\hspace{0.45em}}
-\newcommand{\badge}[1]{\\[-1pt]{\sffamily\scriptsize\bfseries\color{muted}\MakeUppercase{#1}}}
+\newcommand{\badge}[1]{\\[-1pt]{\rmfamily\scriptsize\bfseries\color{muted}\MakeUppercase{#1}}}
 
 \setlist[itemize]{leftmargin=1em, itemsep=1.5pt, topsep=3pt, parsep=0pt,
   label={\color{accent}\raisebox{0.15ex}{\scriptsize$\bullet$}}}
 
 % \pub{venue + badge}{title}{authors}{links}
 \newcommand{\pub}[4]{%
-  \row{{\bfseries\color{accent}#1}}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000{\bfseries #2}\\#3\\{\sffamily\small #4}}\vspace{8pt}}
+  \row{{\bfseries\color{accent}#1}}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000{\bfseries #2}\\#3\\{\rmfamily\small #4}}\vspace{8pt}}
 
 \begin{document}
 
@@ -73,11 +72,11 @@
 % =============================================================
 \noindent
 \begin{minipage}[b]{0.62\linewidth}
-  {\sffamily\bfseries\fontsize{25}{29}\selectfont Armand Kassaï Koupaï}\\[5pt]
-  {\sffamily\large\color{accent} Founding Research Scientist, Zenithon}
+  {\rmfamily\bfseries\fontsize{25}{29}\selectfont Armand Kassaï Koupaï}\\[5pt]
+  {\rmfamily\large\color{accent} Founding Research Scientist, Zenithon}
 \end{minipage}%
 \begin{minipage}[b]{0.38\linewidth}
-  \raggedleft\sffamily\small\color{muted}
+  \raggedleft\rmfamily\small\color{muted}
   Paris, France~\faMapMarker*\\[1pt]
   \href{mailto:armandkassaikoupai@gmail.com}{armandkassaikoupai@gmail.com}~\faEnvelope[regular]\\[1pt]
   \href{https://itsakk.github.io}{itsakk.github.io}~\faGlobe\\[1pt]
